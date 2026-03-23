@@ -1,0 +1,6 @@
+@BranchBookingSystem.API_HostAddress = http://localhost:5070
+
+GET {{BranchBookingSystem.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

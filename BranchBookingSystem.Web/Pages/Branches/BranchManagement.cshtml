@@ -1,0 +1,205 @@
+﻿@page
+@model Branches.BranchManagementModel
+@{
+    ViewData["Title"] = "Manage Branches";
+}
+
+<h2>Branch Management</h2>
+
+<div class="mb-4">
+    <h4>Add New Branch</h4>
+    <form id="addBranchForm">
+        <div class="row g-2">
+            <div class="col-md-3">
+                <input type="text" class="form-control" id="branchName" placeholder="Branch Name" required />
+            </div>
+            <div class="col-md-3">
+                <input type="text" class="form-control" id="branchAddress" placeholder="Address" />
+            </div>
+            <div class="col-md-2">
+                <input type="text" class="form-control" id="branchCity" placeholder="City" />
+            </div>
+            <div class="col-md-2">
+                <input type="text" class="form-control" id="branchState" placeholder="State" />
+            </div>
+            <div class="col-md-2">
+                <input type="text" class="form-control" id="branchPostalCode" placeholder="Postal Code" />
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary mt-2">Add Branch</button>
+    </form>
+</div>
+
+<div class="mt-4">
+    <h4>Existing Branches</h4>
+    <table class="table table-striped" id="branchesTable">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Address</th>
+                <th>City</th>
+                <th>State</th>
+                <th>Postal Code</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Branches will be loaded here dynamically -->
+        </tbody>
+    </table>
+
+    <!-- Add inside <div class="mt-4"> after table -->
+    <div class="mt-4" id="editBranchContainer" style="display:none;">
+        <h4>Edit Branch</h4>
+        <form id="editBranchForm">
+            <input type="hidden" id="editBranchId" />
+            <div class="row g-2">
+                <div class="col-md-3">
+                    <input type="text" class="form-control" id="editBranchName" placeholder="Branch Name" required />
+                </div>
+                <div class="col-md-3">
+                    <input type="text" class="form-control" id="editBranchAddress" placeholder="Address" />
+                </div>
+                <div class="col-md-2">
+                    <input type="text" class="form-control" id="editBranchCity" placeholder="City" />
+                </div>
+                <div class="col-md-2">
+                    <input type="text" class="form-control" id="editBranchState" placeholder="State" />
+                </div>
+                <div class="col-md-2">
+                    <input type="text" class="form-control" id="editBranchPostalCode" placeholder="Postal Code" />
+                </div>
+            </div>
+            <button type="submit" class="btn btn-success mt-2">Update Branch</button>
+            <button type="button" class="btn btn-secondary mt-2" onclick="cancelEdit()">Cancel</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    async function loadBranches() {
+        const res = await fetch('/api/branches');
+        const branches = await res.json();
+        const tbody = document.querySelector('#branchesTable tbody');
+        tbody.innerHTML = '';
+
+        branches.forEach(branch => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td>${branch.name}</td>
+                <td>${branch.address || ''}</td>
+                <td>${branch.city || ''}</td>
+                <td>${branch.state || ''}</td>
+                <td>${branch.postalCode || ''}</td>
+                <td>
+                    <button class="btn btn-sm btn-danger" onclick="deleteBranch(${branch.id})">Delete</button>
+                </td>
+            `;
+            tbody.appendChild(tr);
+        });
+    }
+
+    async function deleteBranch(id) {
+        if (!confirm('Are you sure you want to delete this branch?')) return;
+
+        const res = await fetch(`/api/branches/${id}`, { method: 'DELETE' });
+        if (res.ok) {
+            alert('Branch deleted successfully.');
+            loadBranches();
+        } else {
+            const msg = await res.text();
+            alert('Error: ' + msg);
+        }
+    }
+
+    document.getElementById('addBranchForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+
+        const branchData = {
+            name: document.getElementById('branchName').value,
+            address: document.getElementById('branchAddress').value,
+            city: document.getElementById('branchCity').value,
+            state: document.getElementById('branchState').value,
+            postalCode: document.getElementById('branchPostalCode').value
+        };
+
+        const res = await fetch('/api/branches', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(branchData)
+        });
+
+        if (res.ok) {
+            alert('Branch added successfully.');
+            this.reset();
+            loadBranches();
+        } else {
+            const msg = await res.text();
+            alert('Error: ' + msg);
+        }
+    });
+
+        function showEditForm(branch) {
+        document.getElementById('editBranchContainer').style.display = 'block';
+        document.getElementById('editBranchId').value = branch.id;
+        document.getElementById('editBranchName').value = branch.name;
+        document.getElementById('editBranchAddress').value = branch.address || '';
+        document.getElementById('editBranchCity').value = branch.city || '';
+        document.getElementById('editBranchState').value = branch.state || '';
+        document.getElementById('editBranchPostalCode').value = branch.postalCode || '';
+    }
+
+    function cancelEdit() {
+        document.getElementById('editBranchContainer').style.display = 'none';
+        document.getElementById('editBranchForm').reset();
+    }
+
+    // Extend table row creation to include Edit button
+    branches.forEach(branch => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td>${branch.name}</td>
+            <td>${branch.address || ''}</td>
+            <td>${branch.city || ''}</td>
+            <td>${branch.state || ''}</td>
+            <td>${branch.postalCode || ''}</td>
+            <td>
+                <button class="btn btn-sm btn-primary me-2" onclick='showEditForm(${JSON.stringify(branch)})'>Edit</button>
+                <button class="btn btn-sm btn-danger" onclick="deleteBranch(${branch.id})">Delete</button>
+            </td>
+        `;
+        tbody.appendChild(tr);
+    });
+
+    // Handle edit form submission
+    document.getElementById('editBranchForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+
+        const id = document.getElementById('editBranchId').value;
+        const branchData = {
+            name: document.getElementById('editBranchName').value,
+            address: document.getElementById('editBranchAddress').value,
+            city: document.getElementById('editBranchCity').value,
+            state: document.getElementById('editBranchState').value,
+            postalCode: document.getElementById('editBranchPostalCode').value
+        };
+
+        const res = await fetch(`/api/branches/${id}`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(branchData)
+        });
+
+        if (res.ok) {
+            alert('Branch updated successfully.');
+            this.reset();
+            cancelEdit();
+            loadBranches();
+        } else {
+            const msg = await res.text();
+            alert('Error: ' + msg);
+        }
+    });
+    // Load branches on page load
+    loadBranches();
+</script>

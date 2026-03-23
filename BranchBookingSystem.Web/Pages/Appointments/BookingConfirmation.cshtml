@@ -1,0 +1,29 @@
+﻿@page
+@model Appointments.BookingConfirmationModel
+
+<div class="container mt-5">
+
+    <div class="card shadow border-success">
+        <div class="card-header bg-success text-white">
+           @*  <h3>Appointment Confirmed 🎉</h3> *@
+           <h2>✅ Appointment Confirmed</h2>
+        </div>
+
+        <div class="card-body text-center">
+
+            <h4>Reference #: @Model.confirmation.AppointmentId</h4>
+
+            <p>
+                <strong>Branch:</strong> @Model.confirmation.BranchName <br/>
+                <strong>Date:</strong> @Model.confirmation.AppointmentDate.ToString("yyyy-MM-dd") <br />
+                <strong>Time:</strong> @Model.confirmation.AppointmentTime
+            </p> 
+
+            <a class="btn btn-primary" href="/Appointments/AppointmentBooking">
+                Book Another Appointment
+            </a> 
+
+        </div>
+    </div>
+
+</div>

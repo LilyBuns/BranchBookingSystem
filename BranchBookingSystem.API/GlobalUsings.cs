@@ -1,0 +1,9 @@
+﻿global using Asp.Versioning;
+global using BranchBookingSystem.API.Configurations;
+global using BranchBookingSystem.Data.Models;
+global using BranchBookingSystem.Data.Models.Requests;
+global using BranchBookingSystem.Data.Models.Responses;
+global using BranchBookingSystem.Data.Repositories;
+global using Microsoft.AspNetCore.Mvc;
+global using Microsoft.Extensions.Options;
+global using Swashbuckle.AspNetCore.Annotations;

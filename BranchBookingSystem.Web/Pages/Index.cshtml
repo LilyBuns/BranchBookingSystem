@@ -1,0 +1,54 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+
+
+@* <button id="bookAppointmentBtn">Book Appointment</button> *@
+<div class="text-center">
+  @*   <h1 class="display-4">Welcome</h1>
+    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p> *@
+    <div class="col-md-6">
+        <a asp-page="/Appointments/AppointmentBooking" class="book-btn">
+            Book Appointment
+        </a>
+    </div>  
+</div>
+
+
+@*  @page
+@model IndexModel
+<form id="appointmentForm">
+    Name: <input type="text" id="name" required />
+    Email: <input type="email" id="email" required />
+    Branch: <select id="branch"></select>
+    Date: <input type="date" id="date" />
+    Time: <select id="time"></select>
+    <button type="submit">Book</button>
+</form>
+
+<script>
+    fetch('/api/branches').then(r=>r.json()).then(data=>{
+        data.forEach(b=>{ branch.innerHTML+=`<option value="${b.branchID}">${b.name}</option>` });
+    });
+
+    date.addEventListener('change', fetchSlots);
+    branch.addEventListener('change', fetchSlots);
+
+    function fetchSlots(){
+        fetch(`/api/slots?branchId=${branch.value}&date=${date.value}`)
+            .then(r=>r.json())
+            .then(slots=>{
+                time.innerHTML='';
+                slots.forEach(s=>time.innerHTML+=`<option value="${s}">${s}</option>`);
+            });
+    }
+
+    document.getElementById('appointmentForm').addEventListener('submit', e=>{
+        e.preventDefault();
+        fetch('/api/appointments',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({name:name.value,email:email.value,branchID:branch.value,date:date.value,time:time.value})})
+        .then(r=>r.json()).then(console.log);
+    });
+</script> *@

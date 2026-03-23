@@ -1,0 +1,47 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.12.35707.178
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BranchBookingSystem.Worker", "BranchBookingSystem.Worker\BranchBookingSystem.Worker.csproj", "{EB6B9AB0-6EB5-4096-8597-5DD579D8CB25}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BranchBookingSystem.Data", "BranchBookingSystem.Data\BranchBookingSystem.Data.csproj", "{0E1702E2-2C34-471E-A32C-E26EEF0EAA6D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BranchBookingSystem.API", "BranchBookingSystem.API\BranchBookingSystem.API.csproj", "{EAC6E8F4-788D-403D-8B52-73CAE0CA5988}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BranchBookingSystem.Web", "BranchBookingSystem.Web\BranchBookingSystem.Web.csproj", "{8FB0CEC2-082D-4DD2-AF87-69AD9954BBDC}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{91839C25-4E93-4DF5-9FD0-4DCCB064A734}"
+	ProjectSection(SolutionItems) = preProject
+		docker-compose.yml = docker-compose.yml
+		Dockerfile.txt = Dockerfile.txt
+		README.md = README.md
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{EB6B9AB0-6EB5-4096-8597-5DD579D8CB25}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EB6B9AB0-6EB5-4096-8597-5DD579D8CB25}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EB6B9AB0-6EB5-4096-8597-5DD579D8CB25}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EB6B9AB0-6EB5-4096-8597-5DD579D8CB25}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0E1702E2-2C34-471E-A32C-E26EEF0EAA6D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0E1702E2-2C34-471E-A32C-E26EEF0EAA6D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0E1702E2-2C34-471E-A32C-E26EEF0EAA6D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0E1702E2-2C34-471E-A32C-E26EEF0EAA6D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EAC6E8F4-788D-403D-8B52-73CAE0CA5988}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EAC6E8F4-788D-403D-8B52-73CAE0CA5988}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EAC6E8F4-788D-403D-8B52-73CAE0CA5988}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EAC6E8F4-788D-403D-8B52-73CAE0CA5988}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8FB0CEC2-082D-4DD2-AF87-69AD9954BBDC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8FB0CEC2-082D-4DD2-AF87-69AD9954BBDC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8FB0CEC2-082D-4DD2-AF87-69AD9954BBDC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8FB0CEC2-082D-4DD2-AF87-69AD9954BBDC}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

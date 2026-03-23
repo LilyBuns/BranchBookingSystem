@@ -1,0 +1,70 @@
+version: '3.9'
+
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: branch_sql
+    environment:
+      SA_PASSWORD: "YourStrong!Passw0rd"
+      ACCEPT_EULA: "Y"
+    ports:
+      - "1433:1433"
+    volumes:
+      - sql_data:/var/opt/mssql
+
+  redis:
+    image: redis:7-alpine
+    container_name: branch_redis
+    ports:
+      - "6379:6379"
+
+  api:
+    build:
+      context: .
+      dockerfile: BranchBookingSystem.Api/Dockerfile
+    container_name: booking-api
+    depends_on:
+      - sqlserver
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Server=sqlserver;Database=BranchBookingDb;User=sa;Password=Your_password123;TrustServerCertificate=True
+    ports:
+      - "7008:80"
+    networks:
+      - booking-net
+
+  web:
+    build:
+      context: .
+      dockerfile: BranchBookingSystem.Web/Dockerfile
+    container_name: booking-web
+    depends_on:
+      - api
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ApiSettings__BaseUrl=http://api/
+    ports:
+      - "5001:80"
+    networks:
+      - booking-net
+
+  worker:
+    build:
+      context: .
+      dockerfile: BranchBookingSystem.Worker/Dockerfile
+    container_name: booking-worker
+    depends_on:
+      - api
+      - sqlserver
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Server=sqlserver;Database=AppointmentsDB;User=sa;Password=Your_password123;TrustServerCertificate=True
+    networks:
+      - booking-net
+
+      
+networks:
+  booking-net:
+
+volumes:
+  sql_data:

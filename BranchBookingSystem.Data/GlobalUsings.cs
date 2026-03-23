@@ -1,0 +1,9 @@
+﻿global using BranchBookingSystem.Data.Database;
+global using BranchBookingSystem.Data.Models;
+global using BranchBookingSystem.Data.Models.Requests;
+global using BranchBookingSystem.Data.Models.Responses;
+global using Microsoft.Data.SqlClient;
+global using Microsoft.Extensions.Configuration;
+global using System.Data;
+global using System.Text;
+global using BranchBookingSystem.Data.BaseClasses;

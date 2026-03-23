@@ -1,0 +1,25 @@
+# Stage 1: Build
+FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
+WORKDIR /app
+
+COPY *.sln .
+COPY BranchAppointment.Api/*.csproj ./BranchBookingSystem.Api/
+COPY BranchAppointment.Worker/*.csproj ./BranchBookingSystem.Worker/
+COPY BranchAppointment.Data/*.csproj ./BranchBookingSystem.Data/
+RUN dotnet restore
+
+COPY . .
+RUN dotnet publish BranchBookingSystem.Api -c Release -o /app/publish
+RUN dotnet publish BranchBookingSystem.Worker -c Release -o /app/worker_publish
+
+# Stage 2: Runtime
+FROM mcr.microsoft.com/dotnet/aspnet:7.0 AS runtime
+WORKDIR /app
+
+COPY --from=build /app/publish ./api
+COPY --from=build /app/worker_publish ./worker
+
+ENV DOTNET_ENVIRONMENT=Production
+EXPOSE 80
+
+ENTRYPOINT ["dotnet", "api/BranchBookingSystem.Api.dll"]
